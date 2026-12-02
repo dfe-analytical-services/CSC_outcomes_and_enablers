@@ -775,7 +775,10 @@ output_data <- create_qa_dataset_sn(
 output_identifier <- "outcomes_care_leavers_activity_test_automation_2025"
 dataset_calc <- copy(care_leavers_activity_data)
 #csv_file <- "./data/la_care_leavers_activity.csv"
-dataset_raw <- read_care_leavers_activity_data(sn_long = stats_neighbours_long)[
+dataset_raw <- read_care_leavers_activity_data(
+  sn_long = stats_neighbours_long,
+  group_filter = "Type of activity"
+)[
   geographic_level != "Statistical neighbours (median)"
 ]
 id.vars_raw <- c("time_period", "old_la_code", "la_name", "age", "activity")
@@ -828,7 +831,8 @@ output_identifier <- "outcomes_care_leavers_accomodation_test_automation_2025"
 dataset_calc <- copy(care_leavers_accommodation_data)
 #csv_file <- "./data/la_care_leavers_accommodation_suitability.csv"
 dataset_raw <- read_care_leavers_accommodation_suitability(
-  sn_long = stats_neighbours_long
+  sn_long = stats_neighbours_long,
+  group_filter = "Suitability of accommodation"
 )
 id.vars_raw <- c(
   "time_period",
