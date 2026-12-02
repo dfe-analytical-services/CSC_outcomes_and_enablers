@@ -135,6 +135,30 @@ if (TRUE == FALSE) {
   # upon completion refer to the guide regarding the git-related steps which follow
 
   print(run_data_pipeline_step_2(pipeline_run, pipeline_run_parameters))
-
+  
+  ## 9. Update the app test snapshots (run after every data update) ----
+  # The app tests (shinytest2) record values the app displays
+  # New data changes those values, so the saved snapshots in tests/testthat/_snaps/ go out of date and the PR check fails.
+  # Run each line one at a time, and wait for it to finish before running the next.
+  
+  # a) get a headless browser for the tests (only needed once per R session)
+  chromote::local_chrome_version(binary = "chrome-headless-shell", quiet = FALSE)
+  
+  # b) run the app tests - this is slow because it starts the app
+  shinytest2::test_app()
+  
+  # c) review each difference: check the changes are the ones you expect from the new data (e.g. year 2025 -> 2026)
+  # and do NOT accept anything unexpected, such as a value turning to "NA"
+  testthat::snapshot_review("shinytest2/")
+  
+  # d) once reviewed, accept the changes, then commit the updated snapshot files in tests/testthat/_snaps/shinytest2/
+  # testthat::snapshot_accept("shinytest2/")
+  
+  # Cautions:
+  # - If the tests time out or are skipped ("Page.navigate" / chromote), no snapshots are compared. Ask someone whose machine
+  #   loads the app in time to run steps a) to d), or let the PR check run and update the snapshots from its log.
+  # - A failed test run can delete the saved snapshot files. Run `git status tests/` afterwards and, if files show as deleted,
+  #   restore them with `git restore tests/testthat/_snaps` BEFORE committing. Never commit deleted snapshots.
+  
   # END PIPELINE ----
 }
