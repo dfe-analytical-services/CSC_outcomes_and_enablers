@@ -17003,6 +17003,9 @@ server <- function(input, output, session) {
             tags$li(
               "The category 'Independent and semi-independent living arrangements/ supported accommodation' reports data for young people in placements in former semi-independent living arrangements and living independently up to and including 2023. From 2024 all placements are supported accommodation (registered with Ofsted). From 28 October 2023 it became illegal for young people to be placed in former semi independent and independent living placements. Supported accommodation providers were required to submit a completed application to Ofsted by 28 October 2023. From 2024, young people who were placed in former semi independent and independent living placements with providers who had not submitted a completed application by the deadline are reported within the 'Other' category."
             ),
+            tags$li(
+              "Prior to 2026, children in unregistered placements, or in placements made by the courts under Section 38(2) to be placed with a relative or other non-assessed person were included within the 'Other placement' category."
+            ),
             tags$br(),
             p(
               "For more information on the data and definitions, please refer to the",
