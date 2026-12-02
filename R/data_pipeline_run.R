@@ -159,6 +159,10 @@ if (TRUE == FALSE) {
   #   loads the app in time to run steps a) to d), or let the PR check run and update the snapshots from its log.
   # - A failed test run can delete the saved snapshot files. Run `git status tests/` afterwards and, if files show as deleted,
   #   restore them with `git restore tests/testthat/_snaps` BEFORE committing. Never commit deleted snapshots.
+  # - Last resort, if none of the above works: edit the affected snapshot JSON files by hand
+  #   (tests/testthat/_snaps/shinytest2/). Only change the values that the new data has changed
+  #   (e.g. the year, or a headline percentage), and check each new value against the data first.
+  #   Then let the PR check run - it is the real test, and its log will show anything you missed.
   
   # END PIPELINE ----
 }
