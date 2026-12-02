@@ -5250,7 +5250,7 @@ server <- function(input, output, session) {
         Total_num,
         `Ceased (%)`
       ) %>%
-      arrange(desc(`Ceased (%)`)) %>%
+      arrange(desc(`Ceased (%)`), geo_breakdown) %>%
       rename(
         "Time period" = "time_period",
         "Region" = "geo_breakdown",
@@ -5593,7 +5593,7 @@ server <- function(input, output, session) {
         Total_num,
         `Ceased (%)`
       ) %>%
-      arrange(desc(`Ceased (%)`)) %>%
+      arrange(desc(`Ceased (%)`), geo_breakdown) %>%
       rename(
         `Time period` = `time_period`,
         `Region` = `geo_breakdown`,
@@ -8032,7 +8032,7 @@ server <- function(input, output, session) {
         geographic_level == "Regional"
       ) %>%
       select(time_period, geo_breakdown, characteristic, Percent) %>%
-      arrange(desc(Percent))
+      arrange(desc(Percent), geo_breakdown)
 
     data <- data %>%
       rename(
