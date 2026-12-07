@@ -775,7 +775,10 @@ output_data <- create_qa_dataset_sn(
 output_identifier <- "outcomes_care_leavers_activity_test_automation_2025"
 dataset_calc <- copy(care_leavers_activity_data)
 #csv_file <- "./data/la_care_leavers_activity.csv"
-dataset_raw <- read_care_leavers_activity_data(sn_long = stats_neighbours_long)[
+dataset_raw <- read_care_leavers_activity_data(
+  sn_long = stats_neighbours_long,
+  group_filter = "Type of activity"
+)[
   geographic_level != "Statistical neighbours (median)"
 ]
 id.vars_raw <- c("time_period", "old_la_code", "la_name", "age", "activity")
@@ -828,7 +831,8 @@ output_identifier <- "outcomes_care_leavers_accomodation_test_automation_2025"
 dataset_calc <- copy(care_leavers_accommodation_data)
 #csv_file <- "./data/la_care_leavers_accommodation_suitability.csv"
 dataset_raw <- read_care_leavers_accommodation_suitability(
-  sn_long = stats_neighbours_long
+  sn_long = stats_neighbours_long,
+  group_filter = "Suitability of accommodation"
 )
 id.vars_raw <- c(
   "time_period",
@@ -1651,14 +1655,14 @@ output_data <- create_qa_dataset_sn(
 output_identifier <- "outcomes_uasc_31_march_looked_after_2025"
 dataset_calc <- copy(combined_cla_31_march_data)[time_period <= "2025"][
   characteristic == "UASC"
-][population_count == "Children looked after on 31 March each year"]
+][population_count == "Children looked after at 31 March each year"]
 
 dataset_raw <- suppressWarnings(merge_cla_31_march_dataframes(
   sn_long = stats_neighbours_long
 ))[geographic_level != "Statistical neighbours (median)"][
   time_period <= "2025"
 ][characteristic == "UASC"][
-  population_count == "Children looked after on 31 March each year"
+  population_count == "Children looked after at 31 March each year"
 ]
 
 setDT(dataset_raw)
