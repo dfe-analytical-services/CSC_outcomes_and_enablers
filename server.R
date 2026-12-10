@@ -1223,7 +1223,7 @@ server <- function(input, output, session) {
         population_count == "Children starting to be looked after each year"
       ) %>%
       select(time_period, geo_breakdown, number, "Rate Per 10000") %>%
-      arrange(desc(`Rate Per 10000`)) %>%
+      arrange(desc(`Rate Per 10000`), geo_breakdown) %>%
       rename(
         `Time period` = `time_period`,
         `Region` = `geo_breakdown`,
