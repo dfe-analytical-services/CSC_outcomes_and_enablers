@@ -2326,11 +2326,11 @@ server <- function(input, output, session) {
       check_compare_regional = input$region_comparison_checkbox_o1,
       check_compare_sn = input$sn_comparison_checkbox_o1
     ) %>%
-      select(time_period, geo_breakdown, At31_episodes, CIN_rate) %>%
+      select(time_period, geo_breakdown, cin_31march_count, CIN_rate) %>%
       rename(
         `Time period` = `time_period`,
         `Location` = `geo_breakdown`,
-        `CIN number at 31 March` = `At31_episodes`,
+        `CIN number at 31 March` = `cin_31march_count`,
         `CIN rates per 10,000` = `CIN_rate`
       )
 
@@ -2397,14 +2397,14 @@ server <- function(input, output, session) {
       select(
         time_period,
         geo_breakdown,
-        At31_episodes,
+        cin_31march_count,
         CIN_rate
       ) %>%
       arrange(desc(CIN_rate)) %>%
       rename(
         `Time period` = `time_period`,
         `Region` = `geo_breakdown`,
-        `CIN number at 31 March` = `At31_episodes`,
+        `CIN number at 31 March` = `cin_31march_count`,
         `CIN rate per 10,000` = `CIN_rate`
       )
 
@@ -2444,12 +2444,12 @@ server <- function(input, output, session) {
 
       data <- cin_rates %>%
         filter(geo_breakdown %in% location, time_period == max(time_period)) %>%
-        select(time_period, geo_breakdown, At31_episodes, CIN_rate) %>%
+        select(time_period, geo_breakdown, cin_31march_count, CIN_rate) %>%
         arrange(desc(CIN_rate)) %>%
         rename(
           `Time period` = `time_period`,
           `Local authority` = `geo_breakdown`,
-          `CIN number at 31 March` = `At31_episodes`,
+          `CIN number at 31 March` = `cin_31march_count`,
           `CIN rates per 10,000` = `CIN_rate`
         )
     } else if (
@@ -2463,14 +2463,14 @@ server <- function(input, output, session) {
         select(
           time_period,
           geo_breakdown,
-          At31_episodes,
+          cin_31march_count,
           CIN_rate
         ) %>%
         arrange(desc(CIN_rate)) %>%
         rename(
           `Time period` = `time_period`,
           `Local authority` = `geo_breakdown`,
-          `CIN number at 31 March` = `At31_episodes`,
+          `CIN number at 31 March` = `cin_31march_count`,
           `CIN rates per 10,000` = `CIN_rate`
         )
     }
@@ -14133,7 +14133,7 @@ server <- function(input, output, session) {
         data,
         input$geographic_breakdown_o1,
         input$select_geography_o1,
-        selectedcolumn = "At31_episodes",
+        selectedcolumn = "cin_31march_count",
         yvalue = "CIN_rate_per_10000"
       ),
       defaultColDef = colDef(align = "center"),
@@ -14143,7 +14143,7 @@ server <- function(input, output, session) {
           cell = cellfunc,
           defaultSortOrder = "desc"
         ),
-        `At31_episodes` = colDef(name = "CIN number at 31 March")
+        `cin_31march_count` = colDef(name = "CIN number at 31 March")
       ),
       defaultPageSize = 11, # 11 for stats neighbours, 10 for others?
       searchable = TRUE,

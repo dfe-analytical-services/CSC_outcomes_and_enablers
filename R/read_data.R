@@ -925,7 +925,7 @@ merge_cla_31_march_dataframes <- function(sn_long) {
 # CIN rate per 10k children data
 read_cin_rate_data <- function(
   sn_long,
-  file = "./data-raw/b1_children_in_need_2013_to_2025.csv"
+  file = "./data-raw/b1_cin_2013_to_2026.csv"
 ) {
   print("- running read_cin_data")
 
@@ -957,7 +957,7 @@ read_cin_rate_data <- function(
   cin_rate_data <- merge(cin_rate_data, ons_population_data, all.x = TRUE) %>%
     mutate(
       At31_episodes_rate = as.character(
-        (as.numeric(At31_episodes) / as.numeric(population_estimate)) * 10000
+        (as.numeric(cin_31march_count) / as.numeric(population_estimate)) * 10000
       )
     ) %>%
     mutate(
@@ -971,7 +971,7 @@ read_cin_rate_data <- function(
   # copy through the redacted values with their reason codes
   cin_rate_data[
     is.na(At31_episodes_rate) & !(is.na(population_estimate)),
-    At31_episodes_rate := At31_episodes
+    At31_episodes_rate := cin_31march_count
   ]
   cin_rate_data[is.na(At31_episodes_rate), At31_episodes_rate := "z"]
 
@@ -980,7 +980,7 @@ read_cin_rate_data <- function(
     sn_long = sn_long,
     dataset = cin_rate_data,
     median_cols = c("At31_episodes_rate"),
-    sum_cols = c("At31_episodes"),
+    sum_cols = c("cin_31march_count"),
     group_cols = c("LA.number", "time_period")
   )
 
@@ -995,8 +995,8 @@ read_cin_rate_data <- function(
     mutate(
       At31_episodes_rate = sapply(At31_episodes_rate, decimal_rounding, 0)
     ) %>%
-    mutate(At31_episodes = sapply(At31_episodes, decimal_rounding, 0)) %>%
-    redacted_to_negative(col_old = "At31_episodes", col_new = "CIN_number") %>%
+    mutate(cin_31march_count = sapply(cin_31march_count, decimal_rounding, 0)) %>%
+    redacted_to_negative(col_old = "cin_31march_count", col_new = "CIN_number") %>%
     redacted_to_negative(col_old = "At31_episodes_rate", col_new = "CIN_rate")
 
   # finalise the dataset by rounding rates and selecting relevant columns
@@ -1012,7 +1012,7 @@ read_cin_rate_data <- function(
       old_la_code,
       la_name,
       CIN_number,
-      At31_episodes,
+      cin_31march_count,
       CIN_rate,
       At31_episodes_rate
     ) %>%

@@ -12,7 +12,7 @@ sn_long = copy(stats_neighbours_long)
 
 output_identifier <- "cin_rates_test_automation"
 dataset_calc <- copy(cin_rates)
-csv_file <- "./data-raw/b1_children_in_need_2013_to_2025.csv"
+csv_file <- "./data-raw/b1_cin_2013_to_2026.csv"
 cin_rate_data <- fread(csv_file)
 
 # initial cleansing steps
@@ -41,7 +41,7 @@ ons_population_data[, time_period := time_period + 1]
 cin_rate_data <- merge(cin_rate_data, ons_population_data, all.x = TRUE) %>%
   mutate(
     At31_episodes_rate = as.character(
-      (as.numeric(At31_episodes) / as.numeric(population_estimate)) * 10000
+      (as.numeric(cin_31march_count) / as.numeric(population_estimate)) * 10000
     )
   ) %>%
   mutate(
@@ -55,12 +55,12 @@ cin_rate_data <- merge(cin_rate_data, ons_population_data, all.x = TRUE) %>%
 # copy through the redacted values with their reason codes
 cin_rate_data[
   is.na(At31_episodes_rate) & !(is.na(population_estimate)),
-  At31_episodes_rate := At31_episodes
+  At31_episodes_rate := cin_31march_count
 ]
 cin_rate_data[is.na(At31_episodes_rate), At31_episodes_rate := "z"]
 
 id.vars_raw <- c("time_period", "old_la_code", "la_name")
-measure.vars_raw <- c("At31_episodes", "At31_episodes_rate")
+measure.vars_raw <- c("cin_31march_count", "At31_episodes_rate")
 raw_melt_cols <- c("time_period", "old_la_code", "variable", "value")
 by.x <- c("time_period", "SN_LA_number", "variable")
 by.y <- c("time_period", "old_la_code", "variable")
