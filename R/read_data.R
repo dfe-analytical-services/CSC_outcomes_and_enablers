@@ -4155,12 +4155,101 @@ pivot_ofsted_data <- function(ofsted_leadership_data) {
 
 
 # S47 conversion to ICPC (new indicator)
+# The c6 Section 47 / ICPC file is in long format (one row per measure, with breakdown_topic and breakdown columns).
+# The reader below expects the wide layout of the older c4 file (one row per area and year, one column per measure),
+# so this reshapes c6 into those same columns: Section47, Section47_child, ICPC, ICPC_child, the four Duration_ day
+# bands and the three duration percentiles. The extra c6 measures (Unknown, Within 15 days, rates and percentages)
+# are dropped.
+s47_long_to_wide <- function(raw) {
+  raw <- data.table::as.data.table(raw)
+  id_cols <- c(
+    "time_period",
+    "time_identifier",
+    "geographic_level",
+    "country_code",
+    "country_name",
+    "region_code",
+    "region_name",
+    "old_la_code",
+    "new_la_code",
+    "la_name"
+  )
+  duration_topic <- "Duration between start of Section 47 enquiry and ICPC"
+  lookup <- data.table::data.table(
+    breakdown_topic = c(
+      "Section 47s",
+      "ICPCs",
+      rep(duration_topic, 4),
+      rep(paste0(duration_topic, ": summary statistic"), 3)
+    ),
+    breakdown = c(
+      "Total",
+      "Total",
+      "0-10 days",
+      "11-15 days",
+      "16-20 days",
+      "21+ days",
+      "25th percentile",
+      "Median",
+      "75th percentile"
+    ),
+    out_col = c(
+      "Section47",
+      "ICPC",
+      "Duration_0-10_days",
+      "Duration_11-15_days",
+      "Duration_16-20_days",
+      "Duration_21+_days",
+      "Duration_25th_Percentile",
+      "Duration_median",
+      "Duration_75th_Percentile"
+    ),
+    value_from = c(rep("breakdown_count", 6), rep("days_count", 3)),
+    child_col = c("Section47_child", "ICPC_child", rep(NA_character_, 7))
+  )
+
+  pieces <- lapply(seq_len(nrow(lookup)), function(i) {
+    sub <- raw[
+      breakdown_topic == lookup$breakdown_topic[i] &
+        breakdown == lookup$breakdown[i]
+    ]
+    out <- sub[, id_cols, with = FALSE]
+    out[[lookup$out_col[i]]] <- as.character(sub[[lookup$value_from[i]]])
+    if (!is.na(lookup$child_col[i])) {
+      out[[lookup$child_col[i]]] <- as.character(sub[["breakdown_child_count"]])
+    }
+    out
+  })
+  wide <- Reduce(function(x, y) merge(x, y, by = id_cols, all = TRUE), pieces)
+  wide[, category := "Section 47s and Initial Child Protection Conferences"]
+
+  value_cols <- c(
+    "Section47",
+    "Section47_child",
+    "ICPC",
+    "ICPC_child",
+    "Duration_0-10_days",
+    "Duration_11-15_days",
+    "Duration_16-20_days",
+    "Duration_21+_days",
+    "Duration_25th_Percentile",
+    "Duration_median",
+    "Duration_75th_Percentile"
+  )
+  # keep the same types the old file had: numbers where every value is numeric, text where there are codes such as "z"
+  for (col in value_cols) {
+    data.table::set(wide, j = col, value = utils::type.convert(wide[[col]], as.is = TRUE))
+  }
+  data.table::setcolorder(wide, c(id_cols, "category", value_cols))
+  wide[]
+}
+
 read_s47_to_ICPC_data <- function(
   sn_long,
-  file = "./data-raw/c4_children_in_need_section_47s_and_icpcs_2013_to_2025.csv"
+  file = "./data-raw/c6_section_47s_and_icpcs_2013_to_2026.csv"
 ) {
-  # load the file into a data.table
-  s47_to_ICPC_data <- fread(file)
+  # load the file into a data.table, reshaped to the older c4 layout
+  s47_to_ICPC_data <- s47_long_to_wide(fread(file))
 
   # preliminary cleaning
   s47_to_ICPC_data <- s47_to_ICPC_data %>%
