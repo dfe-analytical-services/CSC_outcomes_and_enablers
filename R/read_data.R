@@ -939,7 +939,7 @@ read_cin_rate_data <- function(
 
   # additional step to use the population data to calculate rates
   ons_population_data <- data.table::fread(
-    file = "./data-raw/ons_mid-year_population_estimates_2012_to_2024.csv"
+    file = "./data-raw/ons_mid-year_population_estimates_2012_to_2026.csv"
   )
   ons_population_data <- ons_population_data[, .(
     time_period,
@@ -1024,7 +1024,7 @@ read_cin_rate_data <- function(
 # CIN referrals data
 read_cin_referral_data <- function(
   sn_long,
-  file = "./data-raw/c1_children_in_need_referrals_and_rereferrals_2013_to_2025.csv"
+  file = "./data-raw/c1_referrals_and_rereferrals_2013_to_2026.csv"
 ) {
   print("- running read_cin_referral_data")
 
@@ -1558,7 +1558,7 @@ read_outcome2 <- function(
 ##### Child Protection Plans starting during year, which were second or subsequent plans (accordion 1) ----
 read_cpp_in_year_data <- function(
   sn_long,
-  file = "./data-raw/d3_cpps_subsequent_plan_2013_to_2025.csv"
+  file = "./data-raw/d1_cpps_2013_to_2026.csv"
 ) {
   print("- running read_cpp_in_year_data")
 
@@ -1569,8 +1569,8 @@ read_cpp_in_year_data <- function(
     insert_geo_breakdown() %>%
     remove_cumbria_data() %>%
     mutate(
-      CPP_subsequent_percent = sapply(
-        CPP_subsequent_percent,
+      cpp_subsequent_pct = sapply(
+        cpp_subsequent_pct,
         decimal_rounding,
         1
       )
@@ -1580,9 +1580,9 @@ read_cpp_in_year_data <- function(
   sn_metrics <- sn_aggregations(
     sn_long = sn_long,
     dataset = cpp_in_year_data,
-    median_cols = c("CPP_subsequent_percent"),
+    median_cols = c("cpp_subsequent_pct"),
     sum_cols = c(),
-    group_cols = c("LA.number", "time_period", "category"),
+    group_cols = c("LA.number", "time_period"),
   )
   cpp_in_year_data <- rbindlist(
     l = list(cpp_in_year_data, sn_metrics),
@@ -1603,33 +1603,100 @@ read_cpp_in_year_data <- function(
       new_la_code,
       old_la_code,
       la_name,
-      CPP_start,
-      CPP_subsequent,
-      CPP_subsequent_percent
+      cpp_started_count,
+      cpp_subsequent_count,
+      cpp_subsequent_pct
     ) %>%
     mutate(
-      CPP_subsequent_percent = sapply(
-        CPP_subsequent_percent,
+      cpp_subsequent_pct = sapply(
+        cpp_subsequent_pct,
         decimal_rounding,
         1
       )
     ) %>%
     redacted_to_negative(
-      col_old = "CPP_subsequent_percent",
+      col_old = "cpp_subsequent_pct",
       col_new = "Repeat_CPP_percent"
+    ) %>%
+    rename(
+      CPP_start = cpp_started_count,
+      CPP_subsequent = cpp_subsequent_count,
+      CPP_subsequent_percent = cpp_subsequent_pct
     )
 
   return(cpp_in_year_data)
 }
 
 ### CPP by duration (accordion 2)
+
+# The d2 file is in long format (one row per duration band, with a "duration" column). The older d5 file had one row
+# per area and year with a column per band, which is the layout the reader below expects, so this reshapes d2 into the
+# same columns. It uses the "at 31 March" counts and percentages (cpp_31march_count, cpp_31march_pct), which match d5.
+# The "ended" counts and percentages in d2 are dropped, as d5 did not have them.
+cpp_duration_long_to_wide <- function(raw) {
+  raw <- data.table::as.data.table(raw)
+  id_cols <- c(
+    "time_period",
+    "time_identifier",
+    "geographic_level",
+    "country_code",
+    "country_name",
+    "region_code",
+    "region_name",
+    "old_la_code",
+    "new_la_code",
+    "la_name"
+  )
+  lookup <- data.table::data.table(
+    duration = c(
+      "Total",
+      "3 months or less",
+      "More than 3 months but less than or equal to 6 months",
+      "More than 6 months but less than or equal to 1 year",
+      "More than 1 year but less than or equal to 2 years",
+      "More than 2 years"
+    ),
+    count_col = c(
+      "CPP_At31",
+      "3_months_or_less",
+      "more_than_3_months_6_months",
+      "more_than_6_months_less_than_1_year",
+      "1_year_less_than_2_years",
+      "2_years_or_more"
+    )
+  )
+  lookup[, pct_col := ifelse(count_col == "CPP_At31", NA_character_, paste0(count_col, "_percent"))]
+
+  pieces <- lapply(seq_len(nrow(lookup)), function(i) {
+    sub <- raw[duration == lookup$duration[i]]
+    out <- sub[, id_cols, with = FALSE]
+    out[[lookup$count_col[i]]] <- as.character(sub$cpp_31march_count)
+    if (!is.na(lookup$pct_col[i])) {
+      out[[lookup$pct_col[i]]] <- as.character(sub$cpp_31march_pct)
+    }
+    out
+  })
+  wide <- Reduce(function(x, y) merge(x, y, by = id_cols, all = TRUE), pieces)
+
+  value_cols <- c(rbind(lookup$count_col, lookup$pct_col))
+  value_cols <- value_cols[!is.na(value_cols)]
+  # numbers where every value is numeric, text where there are codes such as "z", as read.csv did for the old file
+  for (col in value_cols) {
+    data.table::set(wide, j = col, value = utils::type.convert(wide[[col]], as.is = TRUE))
+  }
+  data.table::setcolorder(wide, c(id_cols, value_cols))
+  wide[]
+}
+
 read_cpp_by_duration_data <- function(
   sn_long,
-  file = "./data-raw/d5_cpps_at31march_by_duration_2013_to_2025.csv"
+  file = "./data-raw/d2_cpps_by_duration_2013_to_2026.csv"
 ) {
   print("- running read_cpp_by_duration_data")
 
-  cpp_by_duration_data <- read.csv(file) %>% data.table()
+  cpp_by_duration_data <- cpp_duration_long_to_wide(fread(file))
+  # read.csv used to turn names such as "3_months_or_less" into "X3_months_or_less", which the code below and the app use
+  data.table::setnames(cpp_by_duration_data, make.names(names(cpp_by_duration_data)))
 
   cpp_by_duration_data <- cpp_by_duration_data %>%
     insert_geo_breakdown() %>%
@@ -1943,16 +2010,60 @@ read_a_and_e_data <- function(
 
 ## Child abuse/Neglect / Harms outside the home ----
 ### Assessment Factors ------
+# The c5 assessment factors file is in long format (one row per factor, with assessment_factor_type and assessment_factor
+# columns). The older c3 file had one row per area and year with a column per factor, and the reader below expects that
+# layout, so this reshapes c5 into those same columns (named in out_cols). The counts used are the "cases" counts
+# (cases_with_assessment_factor_count), which match the c3 values. The grouped "Any" rows (e.g. all alcohol misuse),
+# the child-level counts and the percentages in c5 are dropped, as c3 did not have them.
+assessment_factors_long_to_wide <- function(raw, out_cols) {
+  raw <- data.table::as.data.table(raw)
+  id_cols <- c(
+    "time_period",
+    "time_identifier",
+    "geographic_level",
+    "country_code",
+    "country_name",
+    "region_code",
+    "region_name",
+    "old_la_code",
+    "new_la_code",
+    "la_name"
+  )
+  make_key <- function(x) tolower(trimws(gsub("_", " ", x)))
+
+  raw[,
+    join_key := make_key(paste(
+      assessment_factor_type,
+      ifelse(assessment_factor == "Any", "", assessment_factor)
+    ))
+  ]
+  raw[
+    assessment_factor_type == "Total with at least one assessment factor recorded",
+    join_key := "episodes with assessment factor"
+  ]
+  lookup <- data.table::data.table(join_key = make_key(out_cols), out_col = out_cols)
+  raw <- merge(raw, lookup, by = "join_key")
+  raw[, value := as.character(cases_with_assessment_factor_count)]
+
+  wide <- data.table::dcast(
+    raw,
+    stats::as.formula(paste(paste(id_cols, collapse = " + "), "~ out_col")),
+    value.var = "value",
+    fun.aggregate = function(x) x[1]
+  )
+  for (col in setdiff(out_cols, names(wide))) {
+    data.table::set(wide, j = col, value = NA_character_)
+  }
+  wide[, category := "Factors identified at the end of assessment"]
+  data.table::setcolorder(wide, c(id_cols, "category", out_cols))
+  wide[]
+}
+
 read_assessment_factors <- function(
   sn_long,
-  file = "./data-raw/c3_factors_identified_at_end_of_assessment_2018_to_2025.csv"
+  file = "./data-raw/c5_assessment_factors_2018_to_2026.csv"
 ) {
   print("- running read_assessment_factors")
-
-  ass_fac_data_raw <- fread(file)
-  ass_fac_data_raw <- ass_fac_data_raw %>%
-    insert_geo_breakdown() %>%
-    remove_cumbria_data()
 
   columns <- c(
     "Episodes_with_assessment_factor",
@@ -1997,6 +2108,12 @@ read_assessment_factors <- function(
     "Other"
   )
 
+  # load the file, reshaped to the older c3 layout (one column per factor)
+  ass_fac_data_raw <- assessment_factors_long_to_wide(fread(file), columns)
+  ass_fac_data_raw <- ass_fac_data_raw %>%
+    insert_geo_breakdown() %>%
+    remove_cumbria_data()
+
   # this helps us to narrow down to only the AFs we are going to report
   af_to_keep <- c(
     "Domestic Abuse child",
@@ -2031,7 +2148,7 @@ read_assessment_factors <- function(
 
   # additional step to use the population data to calculate rates (these population estimates came with the CIN publication)
   ons_population_data <- data.table::fread(
-    file = "./data-raw/ons_mid-year_population_estimates_2012_to_2024.csv"
+    file = "./data-raw/ons_mid-year_population_estimates_2012_to_2026.csv"
   ) %>%
     insert_geo_breakdown()
   ons_population_data <- ons_population_data[, .(

@@ -116,7 +116,7 @@ if (TRUE == FALSE) {
   
   # this must be entered, minimum 10 characters, please be verbose with explanation
   
-  reason_for_pipeline_run <- "Update CIN data  " # <---- EDIT HERE
+  reason_for_pipeline_run <- "Update ons mid year population data" # <---- EDIT HERE
   
   # this must be updated to "Y" to signify the comparison has been checked
   comparison_checked <- "Y" # <---- EDIT HERE

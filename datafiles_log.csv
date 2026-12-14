@@ -89,3 +89,8 @@ data/workforce_headline_measures.rds,published
 data-raw/la_care_leavers_activity.csv,published
 data-raw/b1_cin_2013_to_2026.csv,published
 data-raw/c6_section_47s_and_icpcs_2013_to_2026.csv,published
+data-raw/c1_referrals_and_rereferrals_2013_to_2026.csv,published
+data-raw/c5_assessment_factors_2018_to_2026.csv,published
+data-raw/d1_cpps_2013_to_2026.csv,published
+data-raw/d2_cpps_by_duration_2013_to_2026.csv,published
+data-raw/ons_mid-year_population_estimates_2012_to_2026.csv,published

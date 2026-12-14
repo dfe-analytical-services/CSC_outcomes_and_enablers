@@ -94,7 +94,7 @@ ui <- function(input, output, session) {
       "banner",
       "",
       paste0(
-        "Children Looked After has been updated as of 19 Nov 2026."
+        "Children in Need has been updated as of 03 Dec 2026."
       )
     ),
     bslib::navset_pill_list(
