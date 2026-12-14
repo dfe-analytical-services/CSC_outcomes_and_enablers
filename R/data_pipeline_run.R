@@ -22,7 +22,10 @@ if (TRUE == FALSE) {
   
   ## 2. Set Common parameters ----
   
-  YOUR_LOCAL_PATH <- "C:/Users/cnjoku/OneDrive - Department for Education/Documents/CSC shiny dashboard/Data QA/" # <--- REPLACE WITH YOUR USERNAME and create the folders on your device
+  # Built from your Windows user profile, so there is no username to edit. It must end in "/" because it is pasted onto TASK_NAME below.
+  # Create the "CSC shiny dashboard/Data QA" folders in your OneDrive Documents folder if they do not exist.
+  YOUR_LOCAL_PATH <- paste0(gsub("\\\\", "/", Sys.getenv("USERPROFILE")),"/OneDrive - Department for Education/Documents/CSC shiny dashboard/Data QA/")
+  #YOUR_LOCAL_PATH <- "C:/Users/bsalako/OneDrive - Department for Education/Documents/CSC shiny dashboard/Data QA/" # <--- REPLACE WITH YOUR USERNAME and create the folders on your device
   TASK_NAME <- "stability" # <--- REPLACE WITH YOUR FOLDER and ensure there are data files pasted into two subfolders for the new data and the old data, note that the file names must match each other and match the current data file name in data-ra
   
   ## 3. Preliminary diagnostics (OPTIONAL): before running the pipeline for a modified raw dataset and potentially triggering errors do some comparisons between the csv files for consistency year on year ----
@@ -113,7 +116,7 @@ if (TRUE == FALSE) {
   
   # this must be entered, minimum 10 characters, please be verbose with explanation
   
-  reason_for_pipeline_run <- "Update on Outcome 4- Regional and LA Charts   " # <---- EDIT HERE
+  reason_for_pipeline_run <- "Update ons mid year population data" # <---- EDIT HERE
   
   # this must be updated to "Y" to signify the comparison has been checked
   comparison_checked <- "Y" # <---- EDIT HERE
