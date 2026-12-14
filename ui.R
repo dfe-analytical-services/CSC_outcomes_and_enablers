@@ -38,10 +38,11 @@
 # The documentation for this GOVUK components can be found at:
 #
 #    https://github.com/moj-analytical-services/shinyGovstyle
-#
+
 
 ui <- function(input, output, session) {
-  bslib::page(
+  gov_page(
+    width = "full",
     # use_tota11y(),
     title = tags$head(
       tags$link(
@@ -72,7 +73,7 @@ ui <- function(input, output, session) {
     dfeshiny::custom_disconnect_message(
       links = c(site_primary, site_overflow)
     ),
-    tags$head(includeScript("www/downloader.js")),
+#    tags$head(includeScript("www/downloader.js")),
     tags$head(includeHTML(("google-analytics.html"))),
     tags$head(
       tags$link(
@@ -82,7 +83,7 @@ ui <- function(input, output, session) {
       )
     ),
     dfeshiny::header(header = "Children's Social Care - Outcomes and Enablers"),
-    shinyGovstyle::banner(
+    shinyGovstyle::phase_banner(
       "beta banner",
       "beta",
       paste0(
@@ -93,7 +94,7 @@ ui <- function(input, output, session) {
       "banner",
       "",
       paste0(
-        "LA revenue expenditure 2025 to 2026 updated as of 17th September 2026."
+        "Children Looked After has been updated as of 19 Nov 2026."
       )
     ),
     bslib::navset_pill_list(
