@@ -180,7 +180,7 @@ outcome1_tab <- function() {
                           " for 2022 and 2024, to incorporate improved international and internal migration data, were used to calculate revised rates for 2023 and 2025 in this publication. The rates for each year were calculated based on population estimates for the preceding year. For example, population estimates for 2025 were used to calculate 2026 rates."
                         ),
                         tags$li(
-                          "The impact of these revisions at a national level has resulted in changes to the following rates, per 10,000 children",
+                          "The impact of these revisions at a national level has resulted in changes to the following rates, per 10,000 children:",
                           tags$ul(
                             tags$li(
                               "For children in need, an increase of 1.4 in 2023 (from 338.7 to 340.1), an increase of 2.9 in 2024 (from 331.2 to 334.1), and an increase of 4.3 in 2025 (from 330.3 to 334.6)."
@@ -256,7 +256,7 @@ outcome1_tab <- function() {
                           " for 2022 and 2024, to incorporate improved international and internal migration data, were used to calculate revised rates for 2023 and 2025 in this publication. The rates for each year were calculated based on population estimates for the preceding year. For example, population estimates for 2025 were used to calculate 2026 rates."
                         ),
                         tags$li(
-                          "The impact of these revisions at a national level has resulted in changes to the following rates, per 10,000 children",
+                          "The impact of these revisions at a national level has resulted in changes to the following rates, per 10,000 children:",
                           tags$ul(
                             tags$li(
                               "For children in need, an increase of 1.4 in 2023 (from 338.7 to 340.1), an increase of 2.9 in 2024 (from 331.2 to 334.1), and an increase of 4.3 in 2025 (from 330.3 to 334.6)."
