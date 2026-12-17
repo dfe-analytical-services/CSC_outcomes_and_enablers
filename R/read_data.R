@@ -2112,7 +2112,10 @@ read_assessment_factors <- function(
   ass_fac_data_raw <- assessment_factors_long_to_wide(fread(file), columns)
   ass_fac_data_raw <- ass_fac_data_raw %>%
     insert_geo_breakdown() %>%
-    remove_cumbria_data()
+    remove_cumbria_data() %>%
+    # Barnsley and Sheffield use their new codes from 2026 (old codes before), so put every year on the new code
+    # to match the population data below
+    mutate(new_la_code = update_la_codes(new_la_code))
 
   # this helps us to narrow down to only the AFs we are going to report
   af_to_keep <- c(
@@ -2161,6 +2164,8 @@ read_assessment_factors <- function(
     population_estimate
   )]
   # ons_population_data[, population_estimate := as.integer(population_estimate)]
+
+  ons_population_data[, new_la_code := update_la_codes(new_la_code)]
 
   # step to align the calendars
   ons_population_data[, time_period := time_period + 1]
