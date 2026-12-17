@@ -136,13 +136,21 @@ create_qa_dataset_sn <- function(
     "calculated_qa" = dataset_calc_qa,
     "combined_qa_dataset" = merged
   )
+  # saved in your own OneDrive folder, built from your Windows user profile so there is no username to edit
+  # (the folder is created below if it does not exist)
+  excel_folder <- paste0(
+    gsub("\\\\", "/", Sys.getenv("USERPROFILE")),
+    "/OneDrive - Department for Education/Documents/CSC shiny dashboard/SN QA Datasets/"
+  )
   excel_file <- paste0(
-    "C:/Users/npaterson/OneDrive - Department for Education/Documents/CSC shiny dashboard/SN QA Datasets/SN_supporting_data ",
+    excel_folder,
+    "SN_supporting_data ",
     output_identifier,
     ".xlsx"
   )
 
   if (write_data == TRUE) {
+    dir.create(excel_folder, recursive = TRUE, showWarnings = FALSE)
     writexl::write_xlsx(output_list, excel_file)
   }
 
