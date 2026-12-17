@@ -180,7 +180,7 @@ outcome1_tab <- function() {
                           " for 2022 and 2024, to incorporate improved international and internal migration data, were used to calculate revised rates for 2023 and 2025 in this publication. The rates for each year were calculated based on population estimates for the preceding year. For example, population estimates for 2025 were used to calculate 2026 rates."
                         ),
                         tags$li(
-                          "The impact of these revisions at a national level has resulted in changes to the following rates, per 10,000 children, ranging from:",
+                          "The impact of these revisions at a national level has resulted in changes to the following rates, per 10,000 children",
                           tags$ul(
                             tags$li(
                               "For children in need, an increase of 1.4 in 2023 (from 338.7 to 340.1), an increase of 2.9 in 2024 (from 331.2 to 334.1), and an increase of 4.3 in 2025 (from 330.3 to 334.6)."
@@ -238,7 +238,7 @@ outcome1_tab <- function() {
                       label = "Additional information:",
                       help_text = tags$ul(
                         tags$li(
-                          "Rate of children as at 31 March 2025 assessed as needing help and protection as a result of risks to their development or health."
+                          "Rate of children as at 31 March 2026 assessed as needing help and protection as a result of risks to their development or health."
                         ),
                         tags$li(
                           "Rates per 10,000 children are calculated based on ",
@@ -253,16 +253,16 @@ outcome1_tab <- function() {
                             "Revised population estimates (opens in new tab)",
                             target = "_blank"
                           ),
-                          " for 2022 and 2023, to incorporate improved international and internal migration data, were used to calculate revised rates for 2023 and 2024 in this publication. The rates for each year were calculated based on population estimates for the preceding year. For example, population estimates for 2024 were used to calculate 2025 rates."
+                          " for 2022 and 2024, to incorporate improved international and internal migration data, were used to calculate revised rates for 2023 and 2025 in this publication. The rates for each year were calculated based on population estimates for the preceding year. For example, population estimates for 2025 were used to calculate 2026 rates."
                         ),
                         tags$li(
-                          "The impact of these revisions at a national level has resulted in changes to the following rates, per 10,000 children, ranging from:",
+                          "The impact of these revisions at a national level has resulted in changes to the following rates, per 10,000 children",
                           tags$ul(
                             tags$li(
-                              "For children in need, a decrease of 0.4 in 2023 (339.1 to 338.7) and a decrease of 1.7 in 2024 (from 332.9 to 331.2)."
+                              "For children in need, an increase of 1.4 in 2023 (from 338.7 to 340.1), an increase of 2.9 in 2024 (from 331.2 to 334.1), and an increase of 4.3 in 2025 (from 330.3 to 334.6)."
                             ),
                             tags$li(
-                              "For children on protection plans, no change in 2023 (42.7) and a decrease of 0.2 in 2024 (from 41.6 to 41.4)."
+                              "For children on child protection plans, an increase of 0.1 in 2023 (from 42.7 to 42.8), an increase of 0.3 in 2024 (from 41.4 to 41.7), and an increase of 0.5 in 2025 (from 40.6 to 41.1)."
                             )
                           )
                         ),
