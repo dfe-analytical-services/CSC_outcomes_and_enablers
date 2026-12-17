@@ -12,7 +12,7 @@ sn_long = copy(stats_neighbours_long)
 
 output_identifier <- "cin_rates_test_automation"
 dataset_calc <- copy(cin_rates)
-csv_file <- "./data-raw/b1_children_in_need_2013_to_2025.csv"
+csv_file <- "./data-raw/b1_cin_2013_to_2026.csv"
 cin_rate_data <- fread(csv_file)
 
 # initial cleansing steps
@@ -23,7 +23,7 @@ cin_rate_data <- cin_rate_data %>%
 
 # additional step to use the population data to calculate rates
 ons_population_data <- data.table::fread(
-  file = "./data-raw/ons_mid-year_population_estimates_2012_to_2024.csv"
+  file = "./data-raw/ons_mid-year_population_estimates_2012_to_2026.csv"
 )
 ons_population_data <- ons_population_data[, .(
   time_period,
@@ -41,7 +41,7 @@ ons_population_data[, time_period := time_period + 1]
 cin_rate_data <- merge(cin_rate_data, ons_population_data, all.x = TRUE) %>%
   mutate(
     At31_episodes_rate = as.character(
-      (as.numeric(At31_episodes) / as.numeric(population_estimate)) * 10000
+      (as.numeric(cin_31march_count) / as.numeric(population_estimate)) * 10000
     )
   ) %>%
   mutate(
@@ -55,12 +55,12 @@ cin_rate_data <- merge(cin_rate_data, ons_population_data, all.x = TRUE) %>%
 # copy through the redacted values with their reason codes
 cin_rate_data[
   is.na(At31_episodes_rate) & !(is.na(population_estimate)),
-  At31_episodes_rate := At31_episodes
+  At31_episodes_rate := cin_31march_count
 ]
 cin_rate_data[is.na(At31_episodes_rate), At31_episodes_rate := "z"]
 
 id.vars_raw <- c("time_period", "old_la_code", "la_name")
-measure.vars_raw <- c("At31_episodes", "At31_episodes_rate")
+measure.vars_raw <- c("cin_31march_count", "At31_episodes_rate")
 raw_melt_cols <- c("time_period", "old_la_code", "variable", "value")
 by.x <- c("time_period", "SN_LA_number", "variable")
 by.y <- c("time_period", "old_la_code", "variable")
@@ -429,9 +429,11 @@ output_data <- create_qa_dataset_sn(
 #
 output_identifier <- "outcomes_repeat_cpp_test_automation"
 dataset_calc <- copy(repeat_cpp)
-csv_file <- "./data-raw/d3_cpps_subsequent_plan_2013_to_2025.csv"
+csv_file <- "./data-raw/d1_cpps_2013_to_2026.csv"
 id.vars_raw <- c("time_period", "old_la_code", "la_name")
-measure.vars_raw <- c("CPP_subsequent_percent")
+# the raw d1 file and the dashboard's repeat_cpp data use different column names for the same measure
+measure.vars_raw <- c("cpp_subsequent_pct")
+measure.vars_calc <- c("CPP_subsequent_percent")
 raw_melt_cols <- c("time_period", "old_la_code", "variable", "value")
 by.x <- c("time_period", "SN_LA_number", "variable")
 by.y <- c("time_period", "old_la_code", "variable")
@@ -460,6 +462,7 @@ output_data <- create_qa_dataset_sn(
   calc_qa_formula,
   raw_qa_formula_1,
   raw_qa_formula_2,
+  measure.vars_calc = measure.vars_calc,
   write_data = TRUE
 )
 
@@ -469,7 +472,10 @@ output_data <- create_qa_dataset_sn(
 
 output_identifier <- "outcomes_cpp_duration_test_automation"
 dataset_calc <- copy(duration_cpp)
-csv_file <- "./data-raw/d5_cpps_at31march_by_duration_2013_to_2025.csv"
+csv_file <- NULL
+dataset_raw <- cpp_duration_long_to_wide(fread(
+  "./data-raw/d2_cpps_by_duration_2013_to_2026.csv"
+))
 id.vars_raw <- c("time_period", "old_la_code", "la_name")
 measure.vars_raw <- c("X2_years_or_more_percent")
 raw_melt_cols <- c("time_period", "old_la_code", "variable", "value")
@@ -500,7 +506,8 @@ output_data <- create_qa_dataset_sn(
   calc_qa_formula,
   raw_qa_formula_1,
   raw_qa_formula_2,
-  write_data = TRUE
+  write_data = TRUE,
+  dataset_raw = dataset_raw
 )
 
 #
@@ -508,7 +515,7 @@ output_data <- create_qa_dataset_sn(
 
 output_identifier <- "outcomes_cin_re_referrals_test_automation"
 dataset_calc <- copy(cin_referrals)
-csv_file <- "./data-raw/c1_children_in_need_referrals_and_rereferrals_2013_to_2025.csv"
+csv_file <- "./data-raw/c1_referrals_and_rereferrals_2013_to_2026.csv"
 
 cin_referral_data <- fread(csv_file)
 
@@ -568,7 +575,7 @@ output_data <- create_qa_dataset_sn(
 output_identifier <- "outcomes_assessment_factors_test_automation"
 dataset_calc <- copy(assessment_factors)
 dataset_raw <- read_assessment_factors(sn_long = stats_neighbours_long)[geographic_level == "Local authority"]
-csv_file <- "./data-raw/c3_factors_identified_at_end_of_assessment_2018_to_2025.csv"
+csv_file <- "./data-raw/c5_assessment_factors_2018_to_2026.csv"
 id.vars_raw <- c("time_period", "old_la_code", "la_name", "assessment_factor")
 measure.vars_raw = "rate_per_10000_char"
 # measure.vars_raw <- c("Episodes_with_assessment_factor",

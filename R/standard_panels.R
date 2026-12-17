@@ -47,7 +47,7 @@ support_links <- function() {
             )),
             tags$li(a(
               href = "https://explore-education-statistics.service.gov.uk/find-statistics/characteristics-of-children-in-need",
-              "Children in need (last updated: 30 October 2025) (opens in a new tab).",
+              "Children in need (last updated: 03 December 2026) (opens in a new tab).",
               target = "_blank",
               style = "font-family: GDS Transport, arial, sans-serif; font-size :19px;"
             )),

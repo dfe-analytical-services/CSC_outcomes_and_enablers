@@ -11,7 +11,7 @@
   },
   "environment": {
     "r": {
-      "requires": "~=4.5.0"
+      "requires": "~=4.6.0"
     }
   },
   "packages": {
@@ -408,14 +408,14 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-04-22 11:00:10 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-19 10:51:35 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 02:45:30 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "S7",
         "RemotePkgRef": "S7",
         "RemoteRepos": "https://cran.rstudio.com",
         "RemoteReposName": "CRAN",
-        "RemotePkgPlatform": "source",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "0.2.2"
       }
     },
@@ -507,14 +507,15 @@
         "RoxygenNote": "7.3.3",
         "Packaged": "2026-04-02 18:05:52 UTC; michel",
         "Author": "Michel Lang [cre, aut] (ORCID: <https://orcid.org/0000-0001-9754-0393>),\n  Duncan Murdoch [aut],\n  R Core Team [aut]",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-04-03 05:10:23 UTC",
-        "Built": "R 4.6.0; x86_64-w64-mingw32; 2026-04-23 22:39:37 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-08-19 11:46:10 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "backports",
         "RemotePkgRef": "backports",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "1.5.1"
       }
@@ -869,14 +870,14 @@
         "Packaged": "2016-07-26 06:50:00 UTC; jenny",
         "Author": "Jennifer Bryan [cre, aut],\n  Hadley Wickham [ctb]",
         "Maintainer": "Jennifer Bryan <jenny@stat.ubc.ca>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2016-07-27 03:17:48",
-        "Encoding": "UTF-8",
-        "Built": "R 4.6.0; ; 2026-04-23 23:14:50 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-16 05:59:27 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "cellranger",
         "RemotePkgRef": "cellranger",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "1.1.0"
       }
@@ -983,14 +984,15 @@
         "Packaged": "2026-04-08 18:14:45 UTC; gaborcsardi",
         "Author": "Gábor Csárdi [aut, cre],\n  Hadley Wickham [ctb],\n  Kirill Müller [ctb],\n  Salim Brüggemann [ctb] (ORCID: <https://orcid.org/0000-0002-5329-5987>),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Gábor Csárdi <gabor@posit.co>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-04-09 09:50:18 UTC",
-        "Built": "R 4.6.0; x86_64-w64-mingw32; 2026-04-23 22:39:43 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 02:45:31 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "cli",
         "RemotePkgRef": "cli",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "3.6.6"
       }
@@ -1144,13 +1146,14 @@
         "Packaged": "2026-05-06 12:49:17 UTC; davis",
         "Author": "Davis Vaughan [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4777-038X>),\n  Jim Hester [aut] (ORCID: <https://orcid.org/0000-0002-2739-7082>),\n  Romain François [aut] (ORCID: <https://orcid.org/0000-0002-2444-4226>),\n  Benjamin Kietzman [ctb],\n  Posit Software, PBC [cph, fnd]",
         "Maintainer": "Davis Vaughan <davis@posit.co>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-05-06 14:40:12 UTC",
-        "Built": "R 4.6.0; ; 2026-05-07 07:26:03 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-16 02:45:30 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "cpp11",
         "RemotePkgRef": "cpp11",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "0.5.5"
       }
@@ -1394,7 +1397,7 @@
         "Config/roxygen2/version": "8.0.0",
         "Author": "Rich Bielby [aut, cre] (ORCID: <https://orcid.org/0000-0001-9070-9969>),\n  Charlotte Foster [aut],\n  Cam Race [aut],\n  Menna Zayed [ctb],\n  Jen Machin [ctb],\n  Jake Tufts [ctb],\n  Damon Ying [ctb]",
         "Maintainer": "Rich Bielby <richard.bielby@education.gov.uk>",
-        "Built": "R 4.6.2; ; 2026-11-19 10:54:38 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-18 20:25:08 UTC; windows",
         "RemoteType": "github",
         "RemoteHost": "api.github.com",
         "RemoteUsername": "rmbielby",
@@ -1434,7 +1437,7 @@
         "Maintainer": "Brodie Gaslam <brodie.gaslam@yahoo.com>",
         "Repository": "CRAN",
         "Date/Publication": "2026-09-11 21:00:16 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-19 10:51:58 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-18 20:23:01 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "diffobj",
@@ -1541,14 +1544,15 @@
         "Packaged": "2026-04-02 19:51:05 UTC; hadleywickham",
         "Author": "Hadley Wickham [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4757-117X>),\n  Romain François [aut] (ORCID: <https://orcid.org/0000-0002-2444-4226>),\n  Lionel Henry [aut],\n  Kirill Müller [aut] (ORCID: <https://orcid.org/0000-0002-1416-3412>),\n  Davis Vaughan [aut] (ORCID: <https://orcid.org/0000-0003-4777-038X>),\n  Posit Software, PBC [cph, fnd]",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-04-03 07:30:08 UTC",
-        "Built": "R 4.6.0; x86_64-w64-mingw32; 2026-04-23 23:14:55 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 05:59:04 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "dplyr",
         "RemotePkgRef": "dplyr",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "1.2.1"
       }
@@ -1612,13 +1616,14 @@
         "Packaged": "2025-08-27 16:20:56 UTC; hadleywickham",
         "Author": "Hadley Wickham [aut, cre],\n  Yihui Xie [aut] (ORCID: <https://orcid.org/0000-0003-0645-5666>),\n  Michael Lawrence [ctb],\n  Thomas Kluyver [ctb],\n  Jeroen Ooms [ctb],\n  Barret Schloerke [ctb],\n  Adam Ryczkowski [ctb],\n  Hiroaki Yutani [ctb],\n  Michel Lang [ctb],\n  Karolis Koncevičius [ctb],\n  Posit Software, PBC [cph, fnd]",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2025-08-27 16:40:02 UTC",
-        "Built": "R 4.6.0; ; 2026-04-23 22:39:36 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-16 02:45:36 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "evaluate",
         "RemotePkgRef": "evaluate",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "1.0.5"
       }
@@ -1790,14 +1795,15 @@
         "Packaged": "2026-04-18 13:56:26 UTC; jeroen",
         "Author": "Jim Hester [aut],\n  Hadley Wickham [aut],\n  Gábor Csárdi [aut],\n  Jeroen Ooms [cre],\n  libuv project contributors [cph] (libuv library),\n  Joyent, Inc. and other Node contributors [cph] (libuv library),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-04-18 15:10:02 UTC",
-        "Built": "R 4.6.0; x86_64-w64-mingw32; 2026-04-23 22:39:36 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 02:45:38 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "fs",
         "RemotePkgRef": "fs",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "2.1.0"
       }
@@ -1829,7 +1835,7 @@
         "Maintainer": "Jennifer Bryan <jenny@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-01-29 06:10:33 UTC",
-        "Built": "R 4.6.2; ; 2026-11-19 10:54:58 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-18 20:25:54 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "gargle",
         "RemotePkgRef": "gargle",
@@ -1904,7 +1910,7 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-04-22 09:10:03 UTC",
-        "Built": "R 4.6.2; ; 2026-11-19 10:53:37 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-18 20:24:38 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "ggplot2",
         "RemotePkgRef": "ggplot2",
@@ -1975,14 +1981,15 @@
         "Packaged": "2026-04-16 22:53:02 UTC; jenny",
         "Author": "Jim Hester [aut] (ORCID: <https://orcid.org/0000-0002-2739-7082>),\n  Jennifer Bryan [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-6983-2759>),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Jennifer Bryan <jenny@posit.co>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-04-17 05:11:01 UTC",
-        "Built": "R 4.6.0; x86_64-w64-mingw32; 2026-04-23 22:33:46 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 02:45:30 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "glue",
         "RemotePkgRef": "glue",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "1.8.1"
       }
@@ -2014,7 +2021,7 @@
         "Maintainer": "Jennifer Bryan <jenny@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2025-09-10 08:50:06 UTC",
-        "Built": "R 4.6.2; ; 2026-11-19 10:55:39 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-18 20:26:40 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "googledrive",
         "RemotePkgRef": "googledrive",
@@ -2051,7 +2058,7 @@
         "Maintainer": "Jennifer Bryan <jenny@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2025-09-03 23:20:02 UTC",
-        "Built": "R 4.6.2; ; 2026-11-19 10:56:09 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-18 20:27:13 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "googlesheets4",
         "RemotePkgRef": "googlesheets4",
@@ -2844,14 +2851,15 @@
         "Packaged": "2026-04-03 08:09:48 UTC; lionel",
         "Author": "Stefan Milton Bache [aut, cph] (Original author and creator of\n    magrittr),\n  Hadley Wickham [aut],\n  Lionel Henry [cre],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Lionel Henry <lionel@posit.co>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-04-04 08:00:02 UTC",
-        "Built": "R 4.6.0; x86_64-w64-mingw32; 2026-04-23 22:39:43 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 02:45:30 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "magrittr",
         "RemotePkgRef": "magrittr",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "2.0.5"
       }
@@ -2911,7 +2919,7 @@
         "Maintainer": "Garrick Aden-Buie <garrick@adenbuie.com>",
         "Repository": "CRAN",
         "Date/Publication": "2023-07-11 12:00:09 UTC",
-        "Built": "R 4.6.2; ; 2026-11-19 10:53:32 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-18 20:22:47 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "metathis",
         "RemotePkgRef": "metathis",
@@ -3054,7 +3062,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "CRAN",
         "Date/Publication": "2026-06-09 13:30:02 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-19 10:52:53 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-18 20:23:33 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "openssl",
@@ -3090,7 +3098,7 @@
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "CRAN",
         "Date/Publication": "2025-08-29 13:30:07 UTC",
-        "Built": "R 4.6.2; ; 2026-11-19 10:51:18 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-18 20:23:05 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "otel",
         "RemotePkgRef": "otel",
@@ -3162,13 +3170,14 @@
         "Packaged": "2025-09-17 03:59:12 UTC; kirill",
         "Author": "Kirill Müller [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-1416-3412>),\n  Hadley Wickham [aut],\n  RStudio [cph]",
         "Maintainer": "Kirill Müller <kirill@cynkra.com>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2025-09-17 11:20:02 UTC",
-        "Built": "R 4.6.0; ; 2026-04-23 23:01:43 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-16 05:06:06 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "pillar",
         "RemotePkgRef": "pillar",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "1.11.1"
       }
@@ -3473,14 +3482,14 @@
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "CRAN",
         "Date/Publication": "2026-04-22 12:00:02 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-19 10:51:50 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 04:14:43 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "processx",
         "RemotePkgRef": "processx",
         "RemoteRepos": "https://cran.rstudio.com",
         "RemoteReposName": "CRAN",
-        "RemotePkgPlatform": "source",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "3.9.0"
       }
     },
@@ -3583,14 +3592,15 @@
         "Packaged": "2026-04-20 12:53:07 UTC; gaborcsardi",
         "Author": "Jay Loden [aut],\n  Dave Daeschler [aut],\n  Giampaolo Rodola' [aut],\n  Gábor Csárdi [aut, cre],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-04-20 13:40:03 UTC",
-        "Built": "R 4.6.0; x86_64-w64-mingw32; 2026-04-23 22:44:06 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 02:46:13 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "ps",
         "RemotePkgRef": "ps",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "1.9.3"
       }
@@ -3623,14 +3633,15 @@
         "Packaged": "2026-04-10 10:15:54 UTC; lionel",
         "Author": "Hadley Wickham [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4757-117X>),\n  Lionel Henry [aut],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-04-10 17:00:09 UTC",
-        "Built": "R 4.6.0; x86_64-w64-mingw32; 2026-04-23 23:01:43 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 05:06:07 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "purrr",
         "RemotePkgRef": "purrr",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "1.2.2"
       }
@@ -3920,13 +3931,14 @@
         "Encoding": "UTF-8",
         "NeedsCompilation": "no",
         "Packaged": "2023-08-30 12:10:51 UTC; gaborcsardi",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2023-08-30 16:50:02 UTC",
-        "Built": "R 4.6.0; ; 2026-04-23 22:45:05 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-11-16 02:47:29 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "rematch",
         "RemotePkgRef": "rematch",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "2.0.0"
       }
@@ -3992,7 +4004,7 @@
         "Maintainer": "Kevin Ushey <kevin@rstudio.com>",
         "Repository": "CRAN",
         "Date/Publication": "2026-10-06 10:40:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:46 UTC; windows"
+        "Built": "R 4.6.2; ; 2026-11-16 02:46:28 UTC; windows"
       }
     },
     "reprex": {
@@ -4609,7 +4621,7 @@
         "Maintainer": "Barret Schloerke <barret@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-02-25 19:40:02 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-19 10:55:19 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-18 20:26:01 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "shinytest2",
@@ -4943,7 +4955,7 @@
         "Type": "Package",
         "Package": "systemfonts",
         "Title": "System Native Font Finding",
-        "Version": "1.3.2",
+        "Version": "1.3.4",
         "Authors@R": "c(\n    person(\"Thomas Lin\", \"Pedersen\", , \"thomas.pedersen@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-5147-4711\")),\n    person(\"Jeroen\", \"Ooms\", , \"jeroen@berkeley.edu\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Devon\", \"Govett\", role = \"aut\",\n           comment = \"Author of font-manager\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\"))\n  )",
         "Description": "Provides system native access to the font catalogue. As font\n    handling varies between systems it is difficult to correctly locate\n    installed fonts across different operating systems. The 'systemfonts'\n    package provides bindings to the native libraries on Windows, macOS\n    and Linux for finding font files that can then be used further by e.g.\n    graphic devices. The main use is intended to be from compiled code but\n    'systemfonts' also provides access from R.",
         "License": "MIT + file LICENSE",
@@ -4951,30 +4963,30 @@
         "BugReports": "https://github.com/r-lib/systemfonts/issues",
         "Depends": "R (>= 3.2.0)",
         "Imports": "base64enc, grid, jsonlite, lifecycle, tools, utils",
-        "Suggests": "covr, farver, ggplot2, graphics, knitr, ragg, rmarkdown,\nsvglite, testthat (>= 2.1.0)",
+        "Suggests": "covr, farver, ggplot2, graphics, knitr, ragg, rmarkdown,\nsvglite, testthat (>= 3.2.0)",
         "LinkingTo": "cpp11 (>= 0.2.1)",
         "VignetteBuilder": "knitr",
         "Config/build/compilation-database": "true",
         "Config/Needs/website": "tidyverse/tidytemplate",
         "Config/usethis/last-upkeep": "2025-04-23",
         "Encoding": "UTF-8",
-        "RoxygenNote": "7.3.2",
         "SystemRequirements": "fontconfig, freetype2",
+        "Config/roxygen2/version": "8.1.1",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-03-05 12:24:52 UTC; thomas",
+        "Packaged": "2026-11-19 07:40:26 UTC; thomas",
         "Author": "Thomas Lin Pedersen [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  Jeroen Ooms [aut] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Devon Govett [aut] (Author of font-manager),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-03-05 13:10:02 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-19 10:52:22 UTC; windows",
+        "Date/Publication": "2026-11-21 08:10:02 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-23 09:38:27 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "systemfonts",
         "RemotePkgRef": "systemfonts",
         "RemoteRepos": "https://cran.rstudio.com",
         "RemoteReposName": "CRAN",
-        "RemotePkgPlatform": "source",
-        "RemoteSha": "1.3.2"
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "1.3.4"
       }
     },
     "testthat": {
@@ -5410,14 +5422,15 @@
         "Packaged": "2026-04-10 14:27:17 UTC; davis",
         "Author": "Hadley Wickham [aut],\n  Lionel Henry [aut],\n  Davis Vaughan [aut, cre],\n  data.table team [cph] (Radix sort based on data.table's forder() and\n    their contribution to R's order()),\n  Posit Software, PBC [cph, fnd]",
         "Maintainer": "Davis Vaughan <davis@posit.co>",
-        "Repository": "RSPM",
+        "Repository": "CRAN",
         "Date/Publication": "2026-04-11 06:20:03 UTC",
-        "Built": "R 4.6.0; x86_64-w64-mingw32; 2026-04-23 22:56:13 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-16 04:39:40 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "vctrs",
         "RemotePkgRef": "vctrs",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/latest",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteReposName": "CRAN",
         "RemotePkgPlatform": "x86_64-w64-mingw32",
         "RemoteSha": "0.7.3"
       }
@@ -5843,7 +5856,7 @@
       "checksum": "3c1ab9a79221984cf2f564797e07b5b1"
     },
     ".Rprofile": {
-      "checksum": "04955fd467104c884909236ffb05cf79"
+      "checksum": "46b283061a5bd7395b80f05a0e3cec3d"
     },
     "CODE_OF_CONDUCT.md": {
       "checksum": "7dcf9b0b5bac78fc7d7fe45f8c5102b1"
@@ -5851,26 +5864,26 @@
     "data-raw/absence_la.csv": {
       "checksum": "f0180a990e8deb57493b29abd09e0fe2"
     },
-    "data-raw/b1_children_in_need_2013_to_2025.csv": {
-      "checksum": "b87f741bbea700105564b244c2f2e9a9"
+    "data-raw/b1_cin_2013_to_2026.csv": {
+      "checksum": "b93b2d544e84ac435667cbe6d5e73f23"
     },
-    "data-raw/c1_children_in_need_referrals_and_rereferrals_2013_to_2025.csv": {
-      "checksum": "5632a0e61aad9c82152f32fbfed52bb5"
+    "data-raw/c1_referrals_and_rereferrals_2013_to_2026.csv": {
+      "checksum": "fbfac54a47424377e1c95b6bd33a4155"
     },
     "data-raw/c3_factors_identified_at_end_of_assessment_2018_to_2025.csv": {
       "checksum": "0ab8ddd8c086c8326b2edcbc6adeea59"
     },
-    "data-raw/c4_children_in_need_section_47s_and_icpcs_2013_to_2025.csv": {
-      "checksum": "c40274a8772fd0d77ea429020bd6c0b3"
+    "data-raw/c5_assessment_factors_2018_to_2026.csv": {
+      "checksum": "9497e39efada7aed4a8b799b7d5a4d87"
+    },
+    "data-raw/c6_section_47s_and_icpcs_2013_to_2026.csv": {
+      "checksum": "5c9d6b0ac73402df005c9441e6dd64dc"
     },
     "data-raw/Childrens_social_care_in_England_2023_underlying_data.ods": {
       "checksum": "c0cdf640933cc06093d91a171f55e847"
     },
     "data-raw/cla_number_and_rate_per_10k_children.csv": {
       "checksum": "3de13bc338c3a7bb4b6d3fb8c62de534"
-    },
-    "data-raw/cla_number_and_rate_per_10k_children_old.csv": {
-      "checksum": "c74034ed89d635a5b9f26c682e62c3f1"
     },
     "data-raw/csww_headline_measures_2017_to_2022.csv": {
       "checksum": "b493dfa60f69f20a7e918fd361822677"
@@ -5881,11 +5894,11 @@
     "data-raw/csww_role_by_characteristics_inpost_2019_to_2025.csv": {
       "checksum": "f20e865d558e00a0c6842b84814293b8"
     },
-    "data-raw/d3_cpps_subsequent_plan_2013_to_2025.csv": {
-      "checksum": "4722d3951a97eac27b1321a18adc1dc5"
+    "data-raw/d1_cpps_2013_to_2026.csv": {
+      "checksum": "df34c24eb5d40a32bd340d494612232b"
     },
-    "data-raw/d5_cpps_at31march_by_duration_2013_to_2025.csv": {
-      "checksum": "00de29725fba5459f6cb22a46be73a7c"
+    "data-raw/d2_cpps_by_duration_2013_to_2026.csv": {
+      "checksum": "00497eba604f0924faf8a6f16f47231e"
     },
     "data-raw/ks2_la.csv": {
       "checksum": "aa19019f8eddb20cc00c4ba1f360cb7d"
@@ -5905,23 +5918,14 @@
     "data-raw/la_children_who_ceased_during_the_year.csv": {
       "checksum": "f5b49c04aceacdbf0e6d3aae82b766a2"
     },
-    "data-raw/la_children_who_ceased_during_the_yearold.csv": {
-      "checksum": "a14b26b7d0873c3612aca4c484aada65"
-    },
     "data-raw/la_children_who_started_to_be_looked_after_during_the_year.csv": {
-      "checksum": "59fb5907a356ec2bbe04117c441bc244"
+      "checksum": "28923328f25efb8b1438d3b0f6f8d9e2"
     },
     "data-raw/la_cla_during_year_new_placements.csv": {
       "checksum": "a0f45ad2a20c9763d39180807818a640"
     },
-    "data-raw/la_cla_during_year_new_placementsold.csv": {
-      "checksum": "80605ece239bef776ae8c01043163218"
-    },
     "data-raw/la_cla_on_31_march_by_characteristics.csv": {
-      "checksum": "6a6a9d4631ecccdfb35a5c99032eb2e4"
-    },
-    "data-raw/la_cla_on_31_march_by_characteristicsold.csv": {
-      "checksum": "062bc6777fc203f75ca14f11baf83746"
+      "checksum": "59320e77976bef61a1f3acb8326ce989"
     },
     "data-raw/la_cla_placement_stability.csv": {
       "checksum": "07bf270046fec7e7e0a80eae4f725546"
@@ -5948,7 +5952,7 @@
       "checksum": "131536c01e1a125d719039fbf4372cbd"
     },
     "data-raw/national_cla_adopted_average_time_between_adoption_process_stages.csv": {
-      "checksum": "37484d6e241f2db05c3cf6f385382cd7"
+      "checksum": "9b1ca35078a8452e9a8a04d7b6147b5b"
     },
     "data-raw/New_Statistical_Neighbour_Groupings_April_2021.csv": {
       "checksum": "2ab2aee01bbb2a08c08e46238ccb6be4"
@@ -5965,8 +5969,8 @@
     "data-raw/ons-ethnic-population-reg.csv": {
       "checksum": "405c5cb7f2dbe76c51ed2021509d33ca"
     },
-    "data-raw/ons_mid-year_population_estimates_2012_to_2024.csv": {
-      "checksum": "a867fa3f09778e1000274dce9495a0e3"
+    "data-raw/ons_mid-year_population_estimates_2012_to_2026.csv": {
+      "checksum": "95fdbda28e8ad89b2d4e07e6d8dfbd70"
     },
     "data-raw/region_hospital_admissions_2425.csv": {
       "checksum": "ce6c17caec3624ed3e5274abb1479a96"
@@ -5981,46 +5985,46 @@
       "checksum": "699c7be40307dae53c65fce3c43e8ef0"
     },
     "data/assessment_factors.rds": {
-      "checksum": "9d5a4b7c4d75076ff5441c7d4ca0a1e2"
+      "checksum": "bc2290a66285e4dc7847c483e0b685bc"
     },
     "data/care_leavers_accommodation_data.rds": {
-      "checksum": "911323154aa233cc5027281f1ba7c90f"
+      "checksum": "d4f5df20f82a5a407f931ba6d17406ab"
     },
     "data/care_leavers_activity_data.rds": {
-      "checksum": "44a65aaf2668251e33b82b8a4d078054"
+      "checksum": "41a3baff675b27c9085054b6c000f188"
     },
     "data/ceased_cla_data.rds": {
-      "checksum": "f6519bcc94ad022047a151cc50ab0f49"
+      "checksum": "0c74bca150b5a431e80aefd21c770cbd"
     },
     "data/cin_rates.rds": {
-      "checksum": "e9007f75f48b19d6224ddb682a2ea8e2"
+      "checksum": "9deeda1615774bb695bc8862eae0c26c"
     },
     "data/cin_referrals.rds": {
-      "checksum": "1c6b4e7ec53c73a17b4b7dedbcaac364"
+      "checksum": "e0806300b45c70042dcad4e0fac660ea"
     },
     "data/cla_placements.rds": {
-      "checksum": "0713fbc05fdf2b6c611884b63afec543"
+      "checksum": "28c969155b1882b2505f176a61e0f8d6"
     },
     "data/cla_rates.rds": {
-      "checksum": "0304be3017af246fbc90e6c13f03d969"
+      "checksum": "8c23af8000460c32f71d95fb484049ce"
     },
     "data/combined_cla_31_march_data.rds": {
-      "checksum": "b274fdf4e67230b142f23a1f5467a22e"
+      "checksum": "0735422346ac55c1934ee3632804d854"
     },
     "data/combined_cla_data.rds": {
-      "checksum": "7671184a74eb2bd1d9184e9b99ba3310"
+      "checksum": "706301d492343b204dd45682b42b1ecd"
     },
     "data/combined_ethnicity_data.rds": {
       "checksum": "ca2a7b50a45b0a4f2ae081bd98039559"
     },
     "data/duration_cpp.rds": {
-      "checksum": "ea39dd1b21509b69ac916302c0bfa886"
+      "checksum": "be2a26fd9513a305e4ff7016c2d48e6d"
     },
     "data/hospital_admissions.rds": {
       "checksum": "44927d1d9c71763bf50c604930ba1442"
     },
     "data/location_data.rds": {
-      "checksum": "62cfd66e8f0105293a87f085c72019fb"
+      "checksum": "3fcfd75aeab50e214f24e659f5d410a8"
     },
     "data/location_data_workforce.rds": {
       "checksum": "f4b16e4a31776987879f6a1d8aaedef3"
@@ -6041,25 +6045,25 @@
       "checksum": "d4894a1022adb6285145fb79abc2c740"
     },
     "data/pipeline/data_pipeline_run_history.rds": {
-      "checksum": "5428b3f911d66029a521e503dd8a53c3"
+      "checksum": "a4268bb6936a1eef1c01ea06100aa5e7"
     },
     "data/placement_changes_data.rds": {
       "checksum": "d8ac71ff5ba764ce4e76b2fcc382dc37"
     },
     "data/placement_data.rds": {
-      "checksum": "6004de2ebf84f3234803e9dd825ee392"
+      "checksum": "3ab3f80ae8746dee5412d5edfcc843fa"
     },
     "data/placement_order_match_data.rds": {
-      "checksum": "8b98b53b48a688d49083d007fe0f1535"
+      "checksum": "c2523173b3a796b1fcc83d596a1f89d4"
     },
     "data/population_eth.rds": {
       "checksum": "84aa8ff4ed7b0428c038bac239670112"
     },
     "data/repeat_cpp.rds": {
-      "checksum": "ec5ad2796120835ccb4fb0e10c3c3a04"
+      "checksum": "34cff36ac763b78bd5972b8a53a51c27"
     },
     "data/s47_to_ICPC_data.rds": {
-      "checksum": "c6c1a078f9aae2486b3a89ce9afe9f59"
+      "checksum": "9809460fd692b592c05a6717a534e120"
     },
     "data/school_stability_data.rds": {
       "checksum": "2302e64c74d2cef3b7b044cb767e223b"
@@ -6080,10 +6084,10 @@
       "checksum": "6e8118efe4393c6f16e963bc8c941257"
     },
     "data/summary_data.rds": {
-      "checksum": "5f2d295018038de1579153e7147cbe9d"
+      "checksum": "bef3860677d14136b41dd06fc2a3727f"
     },
     "data/summary_page_metadata.csv": {
-      "checksum": "d0172aa3aade5be1abe4db1e399b48fc"
+      "checksum": "d700401a298f06017a2e3282a77a9138"
     },
     "data/sw_stability_data.rds": {
       "checksum": "fda645799a8ffd2bbf34f7ab91544f41"
@@ -6107,7 +6111,7 @@
       "checksum": "a2fbda880dbea8b926fa13eae52294b0"
     },
     "datafiles_log.csv": {
-      "checksum": "c12560dc3d37dbcbc60a335a1bf0c937"
+      "checksum": "aa26a6cfed088705020e3d4e0600f2fb"
     },
     "deploy-parameters.yaml": {
       "checksum": "67db32151fac20b5286b6d06bb3e8fc7"
@@ -6125,7 +6129,7 @@
       "checksum": "71098590292f48586de15459779ac8f0"
     },
     "inst/pipeline_diagnostics.html": {
-      "checksum": "025248af354749c8147f8ab18f11b085"
+      "checksum": "15ec62f3e5a08816a747ca76bb298691"
     },
     "inst/pipeline_diagnostics.Rmd": {
       "checksum": "c5aacb9242aa25870e21eb84c5bb872b"
@@ -6137,7 +6141,7 @@
       "checksum": "78845626128dea0678bf022805f1a43f"
     },
     "inst/qa_sn_datasets.R": {
-      "checksum": "03597d098c4abb6573b27d2f5d62e556"
+      "checksum": "7c0cdb0e6b66fe690bf1c622ac52defa"
     },
     "inst/report_styling.css": {
       "checksum": "dae3b31ce84448c5a24c51b641fc3ab3"
@@ -6155,13 +6159,13 @@
       "checksum": "a03e90e60cd883c7dda963e35e29d383"
     },
     "R/data_pipeline_functions.R": {
-      "checksum": "3e248312ba75448c0bde0d93f2827fe0"
+      "checksum": "2b0a648f5d23e4648fc2be4ba9477e46"
     },
     "R/data_pipeline_run.R": {
-      "checksum": "fb0eff8595b12b321474ed312c7d442f"
+      "checksum": "81abd0583c4e7925489f3ef6410a3ee1"
     },
     "R/data_sources.R": {
-      "checksum": "ff966342192aae5d2417d549e6641c8e"
+      "checksum": "06122214d530108ee7a54810cfa18906"
     },
     "R/dfe_resources.R": {
       "checksum": "19026c2ea9c3670d3717a97df3fb01e1"
@@ -6170,7 +6174,7 @@
       "checksum": "529a7cb722913522b763c525fd2ebbd1"
     },
     "R/disclaimer.R": {
-      "checksum": "f631c3ac0e0bf4d8aa58a1a0e12fa1a7"
+      "checksum": "1d12e8aa57d07d02eda899f62946bb82"
     },
     "R/enabler2_page.R": {
       "checksum": "b5455b2f83d990e0015d39475733715c"
@@ -6182,7 +6186,7 @@
       "checksum": "b777ef4349beab2abd5e6eece7d6ddd5"
     },
     "R/intro_panel.R": {
-      "checksum": "5c5bb9f9a0bfe473f00c3d1e3f51de6a"
+      "checksum": "aa1c94108530aff1b3ebae5604bfbf07"
     },
     "R/mod_la_and_sn_toggle_section.R": {
       "checksum": "2609c87b80fbb5f602ac4b675d1f5523"
@@ -6200,7 +6204,7 @@
       "checksum": "56d7b3ff72619d7bb336cf4719d5c0bb"
     },
     "R/outcome1_page.R": {
-      "checksum": "6d1746e3a808d1a8035b16b5c568e051"
+      "checksum": "590e14b8318ded91bd2789f8ff3d3878"
     },
     "R/outcome2_page.R": {
       "checksum": "d39728e2ff0226f9d4c6af1b39d1ede9"
@@ -6209,22 +6213,22 @@
       "checksum": "08f3b147e0c24e0c8740376a7e861561"
     },
     "R/outcome4_page.R": {
-      "checksum": "58c7d9862264464726b1141b5ed2619d"
+      "checksum": "128d6619ceb50c5c9fb570bc57aa17fc"
     },
     "R/plotting_generic_functions.R": {
       "checksum": "8411388b030338fb46ae74b8cc4f4e45"
     },
     "R/plotting_specific_indicators.R": {
-      "checksum": "4f5c6045df37384a1ca694d02492c82b"
+      "checksum": "6e611693f4c728994dd29a8f6d6dcc9b"
     },
     "R/read_data.R": {
-      "checksum": "51ffea668823e801e22189e33dc3a83e"
+      "checksum": "b4cf644c5b2c47b9872bcffc9cbbf6f0"
     },
     "R/rendering_functions.R": {
       "checksum": "e4e0f6d61764722bd838948f77bbd04e"
     },
     "R/standard_panels.R": {
-      "checksum": "9b38c042b065bfa626918f85ab6b5557"
+      "checksum": "59d502bba4c14388d76eba763e75dd69"
     },
     "R/stats_neighbours.R": {
       "checksum": "1cfd911e9224d482a29cd0551775699a"
@@ -6248,10 +6252,10 @@
       "checksum": "0855ac3bdb3afbc31d6cab5e6c00b85d"
     },
     "renv.lock": {
-      "checksum": "31706c250ba39f4d1a187052be2936d9"
+      "checksum": "c3ea29fed54b12fb1dc0e7b4fb9fcedc"
     },
     "server.R": {
-      "checksum": "0b693b83e6fc28fc32027408362acefa"
+      "checksum": "41560c8b2ba5b77e38e4305a0d3b1f8b"
     },
     "tests/profvis/profvis_output_example.Rprofvis": {
       "checksum": "dbdef7689b6abf6badea68c19d5be303"
@@ -6287,10 +6291,10 @@
       "checksum": "59f83b9e3c4205372ed9d3a67a7a54d3"
     },
     "tests/testthat/_snaps/shinytest2/CSC_outcomes_and_enablers_error_test-008.json": {
-      "checksum": "9d0b8779f68716a9029f7c4e1ed427e9"
+      "checksum": "1c0cc636c00316a031bb2e42cdbd2a6b"
     },
     "tests/testthat/_snaps/shinytest2/CSC_outcomes_and_enablers_error_test-009.json": {
-      "checksum": "f6b761b5f55432ddeb46f6d92a57179a"
+      "checksum": "19dbc3a6ca67ae8f1c720e640a7a384f"
     },
     "tests/testthat/_snaps/shinytest2/CSC_outcomes_and_enablers_error_test-010.json": {
       "checksum": "32066b66a36edcfdda34659d81ade9b7"
@@ -6329,7 +6333,7 @@
       "checksum": "54729b72548afe97abe55810167ac7bb"
     },
     "ui.R": {
-      "checksum": "b6a9a630433a24aeacfc6c641265bc28"
+      "checksum": "04441c0cfb7fb09056f0a363563ac686"
     },
     "www/cookie-consent.js": {
       "checksum": "dd507a9ad0d33b3b3f97546ffc357f23"
