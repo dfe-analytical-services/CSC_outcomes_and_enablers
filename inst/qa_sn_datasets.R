@@ -431,7 +431,9 @@ output_identifier <- "outcomes_repeat_cpp_test_automation"
 dataset_calc <- copy(repeat_cpp)
 csv_file <- "./data-raw/d1_cpps_2013_to_2026.csv"
 id.vars_raw <- c("time_period", "old_la_code", "la_name")
+# the raw d1 file and the dashboard's repeat_cpp data use different column names for the same measure
 measure.vars_raw <- c("cpp_subsequent_pct")
+measure.vars_calc <- c("CPP_subsequent_percent")
 raw_melt_cols <- c("time_period", "old_la_code", "variable", "value")
 by.x <- c("time_period", "SN_LA_number", "variable")
 by.y <- c("time_period", "old_la_code", "variable")
@@ -460,6 +462,7 @@ output_data <- create_qa_dataset_sn(
   calc_qa_formula,
   raw_qa_formula_1,
   raw_qa_formula_2,
+  measure.vars_calc = measure.vars_calc,
   write_data = TRUE
 )
 
